@@ -1,0 +1,5 @@
+1001,Jordan Smith,Standard,45.00,10,350
+1002,Taylor Brown,Basic,30.00,2,80
+1003,Alex Johnson,Premium,60.00,12,500
+1004,Morgan Davis,Standard,45.00,6,250
+1005,Casey Wilson,Basic,30.00,5,120
