@@ -1,7 +1,8 @@
+import java.io.File;
 import java.io.FileWriter;
 import java.io.PrintWriter;
-import java.io.File;
 import java.util.Scanner;
+
 import javax.swing.JOptionPane;
 
 public class BillingGUI {
@@ -11,82 +12,93 @@ public class BillingGUI {
         JOptionPane.showMessageDialog(null,
                 "Welcome to the Telecommunications Billing System!");
 
-        String customerID = JOptionPane.showInputDialog(
-                "Enter Customer ID:");
-
         File file = new File("CustomerData.txt");
-        Scanner input = new Scanner(file);
 
         boolean found = false;
 
-        while (input.hasNextLine()) {
+        while (found == false) {
 
-            String line = input.nextLine();
-            String[] data = line.split(",");
+            String customerID = JOptionPane.showInputDialog(
+        "Enter Customer ID:");
 
-            int id = Integer.parseInt(data[0]);
+if (customerID == null) {
+    break;
+}
 
-            if (id == Integer.parseInt(customerID)) {
+if (!customerID.matches("[0-9]+")) {
+    JOptionPane.showMessageDialog(null,
+            "Invalid Customer ID! Please enter numbers only.");
+    continue;
+}
 
-                found = true;
+            Scanner input = new Scanner(file);
 
-                String name = data[1];
-                String plan = data[2];
-                double monthlyFee = Double.parseDouble(data[3]);
-                double dataUsage = Double.parseDouble(data[4]);
-                int callUsage = Integer.parseInt(data[5]);
+            while (input.hasNextLine()) {
 
-                
-Customer customer = new Customer(id, name, plan,
-        monthlyFee, dataUsage, callUsage);
+                String line = input.nextLine();
+                String[] data = line.split(",");
 
-BillingSystem billing = new BillingSystem();
+                int id = Integer.parseInt(data[0]);
 
-billing.calculateBill(customer);
+                if (id == Integer.parseInt(customerID)) {
 
-PrintWriter output = new PrintWriter(
-        new FileWriter("MonthlyBills.dat", true));
+                    found = true;
 
-output.println("MONTHLY BILL RECEIPT");
-output.println("Customer ID: " + id);
-output.println("Name: " + name);
-output.println("Plan: " + plan);
-output.println("Monthly Fee: $" + monthlyFee);
-output.println("Data Usage: " + dataUsage + " GB");
-output.println("Call Usage: " + callUsage + " minutes");
-output.println("Extra Data Charge: $" + billing.extraDataCharge);
-output.println("Extra Call Charge: $" + billing.extraCallCharge);
-output.println("Total Bill: $" + billing.totalBill);
-output.println("----------------------------");
+                    String name = data[1];
+                    String plan = data[2];
+                    double monthlyFee = Double.parseDouble(data[3]);
+                    double dataUsage = Double.parseDouble(data[4]);
+                    int callUsage = Integer.parseInt(data[5]);
 
-output.close();
+                    Customer customer = new Customer(id, name, plan,
+                            monthlyFee, dataUsage, callUsage);
 
+                    BillingSystem billing = new BillingSystem();
 
-String message = "MONTHLY BILL RECEIPT\n\n";
-message += "Customer ID: " + id + "\n";
-message += "Name: " + name + "\n";
-message += "Plan: " + plan + "\n";
-message += "Monthly Fee: $" + monthlyFee + "\n";
-message += "Data Usage: " + dataUsage + " GB\n";
-message += "Call Usage: " + callUsage + " minutes\n\n";
-message += "Extra Data Charge: $" + billing.extraDataCharge + "\n";
-message += "Extra Call Charge: $" + billing.extraCallCharge + "\n";
-message += "----------------------------\n";
-message += "TOTAL BILL: $" + billing.totalBill;
+                    billing.calculateBill(customer);
 
-JOptionPane.showMessageDialog(null, message);
+                    PrintWriter output = new PrintWriter(
+                            new FileWriter("MonthlyBills.dat", true));
 
+                    output.println("MONTHLY BILL RECEIPT");
+                    output.println("Customer ID: " + id);
+                    output.println("Name: " + name);
+                    output.println("Plan: " + plan);
+                    output.println("Monthly Fee: $" + monthlyFee);
+                    output.println("Data Usage: " + dataUsage + " GB");
+                    output.println("Call Usage: " + callUsage + " minutes");
+                    output.println("Extra Data Charge: $" + billing.extraDataCharge);
+                    output.println("Extra Call Charge: $" + billing.extraCallCharge);
+                    output.println("Total Bill: $" + billing.totalBill);
+                    output.println("----------------------------");
 
-                JOptionPane.showMessageDialog(null, message);
+                    output.close();
+
+                    String message = "MONTHLY BILL RECEIPT\n\n";
+                    message += "Customer ID: " + id + "\n";
+                    message += "Name: " + name + "\n";
+                    message += "Plan: " + plan + "\n";
+                    message += "Monthly Fee: $" + monthlyFee + "\n";
+                    message += "Data Usage: " + dataUsage + " GB\n";
+                    message += "Call Usage: " + callUsage + " minutes\n\n";
+                    message += "Extra Data Charge: $" + billing.extraDataCharge + "\n";
+                    message += "Extra Call Charge: $" + billing.extraCallCharge + "\n";
+                    message += "----------------------------\n";
+                    message += "TOTAL BILL: $" + billing.totalBill;
+
+                    JOptionPane.showMessageDialog(null, message);
+
+                    break;
+                }
+            }
+
+            input.close();
+
+            if (found == false) {
+                JOptionPane.showMessageDialog(null,
+                        "Customer ID not found! Please try again.");
             }
         }
-
-        if (found == false) {
-            JOptionPane.showMessageDialog(null,
-                    "Customer ID not found!");
-        }
-
-        input.close();
     }
 }
 
